@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2進数変換マスター</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1 class="title">BINARY<br>CONVERTER</h1>
+            <p class="subtitle">暗算で2進数を10進数・16進数に変換せよ！</p>
+            
+            <div class="form-group">
+                <label for="nickname">NICKNAME</label>
+                <input type="text" id="nickname" placeholder="ニックネームを入力" autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label>DIFFICULTY</label>
+                <div class="difficulty-options">
+                    <label class="diff-btn">
+                        <input type="radio" name="difficulty" value="beginner" checked>
+                        <div class="diff-content">
+                            <span class="diff-name">初級</span>
+                            <span class="diff-desc">4bit</span>
+                        </div>
+                    </label>
+                    <label class="diff-btn">
+                        <input type="radio" name="difficulty" value="intermediate">
+                        <div class="diff-content">
+                            <span class="diff-name">中級</span>
+                            <span class="diff-desc">6bit</span>
+                        </div>
+                    </label>
+                    <label class="diff-btn">
+                        <input type="radio" name="difficulty" value="advanced">
+                        <div class="diff-content">
+                            <span class="diff-name">上級</span>
+                            <span class="diff-desc">8bit</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+            <button id="start-btn" class="primary-btn">GAME START</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-label">MODE</span>
+                        <span id="current-difficulty" class="status-value"></span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Q.</span>
+                        <span class="status-value"><span id="question-count">1</span>/10</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">SCORE</span>
+                        <span id="current-score" class="status-value">0</span>
+                    </div>
+                </div>
+                <div class="ranking-panel">
+                    <div class="panel-header">TOP 3 RANKING</div>
+                    <ul id="game-ranking-list"></ul>
+                </div>
+            </div>
+            
+            <div class="problem-container">
+                <div class="problem-label">BINARY</div>
+                <div id="binary-display" class="binary-number">0000</div>
+            </div>
+            
+            <div class="input-container">
+                <div class="input-group" id="decimal-group">
+                    <label for="decimal-input">DECIMAL (10進数)</label>
+                    <input type="number" id="decimal-input" placeholder="0-255" autocomplete="off">
+                </div>
+                <div class="input-group" id="hex-group" style="display: none;">
+                    <label for="hex-input">HEX (16進数)</label>
+                    <input type="text" id="hex-input" placeholder="0-FF" autocomplete="off">
+                </div>
+                <button id="submit-answer-btn" class="primary-btn">NEXT (Enter)</button>
+            </div>
+            
+            <div id="effect-container"></div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <h1 class="title">RESULT</h1>
+            
+            <div class="final-score">
+                <p>FINAL SCORE</p>
+                <div class="score-display">
+                    <span id="final-score-display">0</span>
+                    <span class="max-score">/ 20</span>
+                </div>
+            </div>
+            
+            <div class="all-rankings">
+                <div class="ranking-column">
+                    <div class="column-header">初級 (4bit)</div>
+                    <ul id="result-ranking-beginner"></ul>
+                </div>
+                <div class="ranking-column">
+                    <div class="column-header">中級 (6bit)</div>
+                    <ul id="result-ranking-intermediate"></ul>
+                </div>
+                <div class="ranking-column">
+                    <div class="column-header">上級 (8bit)</div>
+                    <ul id="result-ranking-advanced"></ul>
+                </div>
+            </div>
+            
+            <button id="retry-btn" class="secondary-btn">BACK TO TITLE</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

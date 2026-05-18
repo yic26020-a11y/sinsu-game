@@ -1,0 +1,397 @@
+:root {
+    --bg-dark: #0a0a0c;
+    --panel-bg: #131318;
+    --text-main: #f0f0f0;
+    --text-muted: #8a8a93;
+    --accent-cyan: #00f0ff;
+    --accent-pink: #ff003c;
+    --border-color: #2a2a35;
+    --input-bg: #1c1c24;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(255, 0, 60, 0.05), transparent 25%);
+}
+
+#app {
+    width: 100%;
+    max-width: 500px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.screen {
+    display: none;
+    animation: fadeScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeScale {
+    0% { opacity: 0; transform: scale(0.97); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.title {
+    font-weight: 800;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    margin: 0 0 0.5rem 0;
+    text-align: center;
+    background: linear-gradient(135deg, #fff, #888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 2.5rem;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    margin-bottom: 0.75rem;
+    letter-spacing: 1px;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    box-sizing: border-box;
+    transition: all 0.2s;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
+}
+
+input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.difficulty-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.diff-btn {
+    cursor: pointer;
+}
+
+.diff-btn input[type="radio"] {
+    display: none;
+}
+
+.diff-content {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.diff-name {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.diff-desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+.diff-btn input[type="radio"]:checked + .diff-content {
+    background: rgba(0, 240, 255, 0.05);
+    border-color: var(--accent-cyan);
+}
+.diff-btn input[type="radio"]:checked + .diff-content .diff-name {
+    color: var(--accent-cyan);
+}
+
+.primary-btn {
+    width: 100%;
+    background: var(--accent-cyan);
+    color: #000;
+    border: none;
+    padding: 1.2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.4);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+.secondary-btn {
+    width: 100%;
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 1.2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 2rem;
+}
+
+.secondary-btn:hover {
+    background: var(--input-bg);
+}
+
+/* Game Screen */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    background: var(--input-bg);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.status-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 0.25rem;
+}
+
+.status-value {
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+#current-score {
+    color: var(--accent-cyan);
+}
+
+.ranking-panel {
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.panel-header {
+    font-size: 0.7rem;
+    color: var(--accent-pink);
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+}
+.panel-header::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--accent-pink);
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.ranking-panel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ranking-panel li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.ranking-panel li:last-child {
+    border-bottom: none;
+}
+
+.problem-container {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.problem-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.binary-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Result Screen */
+.final-score {
+    text-align: center;
+    margin: 3rem 0;
+}
+
+.final-score p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.score-display {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+#final-score-display {
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+}
+
+.max-score {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.all-rankings {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ranking-column {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.column-header {
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.ranking-column ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ranking-column li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    padding: 0.3rem 0;
+}
+
+/* Effects */
+#effect-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 100;
+}
+
+.overtake-effect {
+    font-size: 2rem;
+    color: var(--accent-pink);
+    font-weight: 900;
+    text-shadow: 0 0 20px var(--accent-pink);
+    white-space: nowrap;
+    animation: explode 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(0.5) translateY(20px); opacity: 0; }
+    20% { transform: scale(1.2) translateY(0); opacity: 1; }
+    80% { transform: scale(1) translateY(-10px); opacity: 1; }
+    100% { transform: scale(0.8) translateY(-20px); opacity: 0; }
+}
